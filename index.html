@@ -147,6 +147,19 @@
     .ins-detail-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
     .tax-highlight { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #6ee7b7; border-radius: 14px; padding: 12px; margin-top: 8px; }
     .box-badge { font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; display: inline-block; margin-left: 5px; vertical-align: middle; }
+
+    .toast{position:absolute;left:18px;right:18px;bottom:78px;background:#0f172a;color:#fff;padding:10px 12px;border-radius:12px;font-size:11px;z-index:90;display:none;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    .rich-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:linear-gradient(135deg,#0f3d4c,#14586b);padding:8px 6px}
+    .rich-menu button{background:none;border:0;color:#fde68a;font-size:9.5px;font-weight:800;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:3px 1px}
+    .rich-menu button span{width:34px;height:34px;border-radius:50%;background:#14b8a6;display:flex;align-items:center;justify-content:center;font-size:17px}
+    .chat-link-btn{display:inline-block;margin-top:7px;background:#00A3E0;color:#fff;border:0;border-radius:10px;padding:6px 10px;font-size:10px;font-weight:800;cursor:pointer}
+    .need-row{display:flex;align-items:center;gap:10px;padding:10px 4px;font-size:13px;color:#1e293b;cursor:pointer;border-bottom:1px solid #f1f5f9}
+    .need-row input{width:18px;height:18px;accent-color:#00008F}
+    .need-chip{display:inline-block;background:#eff6ff;color:#00008F;border:1px solid #bfdbfe;font-size:10px;font-weight:800;padding:4px 8px;border-radius:10px;margin:0 5px 5px 0}
+    .chk{width:16px;height:16px;border:1.5px solid #cbd5e1;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:none}
+    .chk.on{background:#00008F;border-color:#00008F}
+    .chk.green.on{background:#16a34a;border-color:#16a34a}
+    .type-row{display:flex;align-items:center;gap:8px;font-size:11px;padding:6px 0;color:#334155}
   </style>
 </head>
 <body>
@@ -243,7 +256,7 @@
             <div class="box-cash-amount" id="pocket-debt-val">18,000<br><span class="box-cash-target">จ่ายเดือนนี้</span></div>
           </div>
 
-          <div class="box-cash-card" onclick="openTransferWithCategory('party')">
+          <div class="box-cash-card" onclick="openDailyModal()">
             <div class="box-cash-icon" style="background:#e0f2fe; color:#0284c7;">🍚</div>
             <div class="box-cash-main">
               <div class="box-cash-name">กินอยู่ & รายวัน <span class="box-badge" style="background:#e0f2fe; color:#0284c7;">กดโอนใช้ได้</span></div>
@@ -284,53 +297,6 @@
           </div>
 
           <div class="box-cash-card add-box-cash">＋ สร้าง Box Cash ใหม่</div>
-        </div>
-
-        <div class="card" style="margin-top:12px;">
-          <div class="card-head">
-            <span>ใช้จ่ายรายวัน (Daily Expenses)</span>
-            <span style="color:#64748b; font-size:11px;" id="cat-over-flag">ใช้ไป 2,800 / 9,000</span>
-          </div>
-
-          <div class="cat-row">
-            <div style="display:flex; justify-content:space-between;">
-              <span style="color:#1e293b; font-weight:700;" id="cat-title-party">สังสรรค์ / ปาร์ตี้</span>
-              <b id="cat-val-party">0 / 1,500 บ.</b>
-            </div>
-            <div class="cat-bar-wrap"><div class="cat-bar" id="cat-bar-party" style="width:0%; background:#0284c7;"></div></div>
-          </div>
-
-          <div class="cat-row">
-            <div style="display:flex; justify-content:space-between;">
-              <span>อาหาร</span>
-              <b id="cat-val-food">1,500 / 4,000 บ.</b>
-            </div>
-            <div class="cat-bar-wrap"><div class="cat-bar" style="width:37.5%;"></div></div>
-          </div>
-
-          <div class="cat-row">
-            <div style="display:flex; justify-content:space-between;">
-              <span>เดินทาง</span>
-              <b>600 / 1,500 บ.</b>
-            </div>
-            <div class="cat-bar-wrap"><div class="cat-bar" style="width:40%;"></div></div>
-          </div>
-
-          <div class="cat-row">
-            <div style="display:flex; justify-content:space-between;">
-              <span>ช้อปปิ้ง</span>
-              <b>500 / 2,000 บ.</b>
-            </div>
-            <div class="cat-bar-wrap"><div class="cat-bar" style="width:25%;"></div></div>
-          </div>
-
-          <div class="cat-row">
-            <div style="display:flex; justify-content:space-between;">
-              <span>อื่นๆ</span>
-              <b>200 / 2,000 บ.</b>
-            </div>
-            <div class="cat-bar-wrap"><div class="cat-bar" style="width:10%;"></div></div>
-          </div>
         </div>
 
         <div class="card">
@@ -504,6 +470,17 @@
             • <span style="color:#e11d48; font-weight:700;">ข้อควรระวัง:</span> การใช้จ่ายในหมวดสังสรรค์เกิน 100 บ. จะส่งผลกระทบทำให้ระยะเวลาปลดหนี้ขยับออกไป 2 เดือน
           </div>
         </div>
+      <div class="card">
+          <div class="card-head"><span>✅ Check list ประกันที่มีแล้ว</span></div>
+          <div class="type-row"><span class="chk green on">✓</span><span>ประกันกลุ่ม</span></div>
+          <div class="type-row"><span class="chk green on">✓</span><span>Life Ready</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span>📈 การลงทุน</span><span onclick="navTo('invest')" style="font-size:10px; color:#00A3E0; cursor:pointer;">ดูพอร์ต</span></div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; padding:6px 0; border-bottom:1px solid #f1f5f9;"><span>KT-MONEY (ตราสารหนี้)</span><b style="color:#10b981;">+2.15% ต่อปี</b></div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; padding:6px 0;"><span>KT-PRECIOUS (ทางเลือก)</span><b style="color:#d97706;">+4.80% ต่อปี</b></div>
+        </div>
       </div>
 
       <!-- SCREEN 2: INSURANCE (KRUNGTHAI-AXA) -->
@@ -524,31 +501,14 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">ความคุ้มครองที่มีอยู่ตอนนี้</div>
-          <div style="padding:9px 10px; background:#f0fdf4; border-radius:11px; margin-bottom:7px; border:1px solid #bbf7d0; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:11px; font-weight:700; color:#15803d;">✔ ประกันสังคม</div>
-              <div style="font-size:9px; color:#166534;">ค่ารักษาพื้นฐานและชดเชยว่างงาน</div>
-            </div>
-            <span style="font-size:9px; font-weight:800; background:#dcfce7; color:#15803d; padding:2px 7px; border-radius:8px;">มีแล้ว</span>
+        <div class="card" id="need-summary-card">
+          <div class="card-head">
+            <span>ความคุ้มครองที่คุณต้องการ</span>
+            <span onclick="openNeedModal()" style="font-size:10px; color:#00008F; cursor:pointer;">✎ แก้ไข</span>
           </div>
-
-          <div style="padding:9px 10px; background:#fefce8; border-radius:11px; margin-bottom:7px; border:1px solid #fef08a; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:11px; font-weight:700; color:#854d0e;">⚠️ ประกันกลุ่มบริษัท</div>
-              <div style="font-size:9px; color:#713f12;">คุ้มครองเฉพาะตอนทำงานที่นี่</div>
-            </div>
-            <span style="font-size:9px; font-weight:800; background:#fef9c3; color:#a16207; padding:2px 7px; border-radius:8px;">ชั่วคราว</span>
-          </div>
-
-          <div style="padding:9px 10px; background:#fff1f2; border-radius:11px; border:1px solid #fecdd3; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:11px; font-weight:700; color:#be123c;">✖ ชดเชยรายได้ & ค่ารักษาพ่อแม่</div>
-              <div style="font-size:9px; color:#9f1239;">ยังไม่มีรองรับ เสี่ยงกระทบเงินปลดหนี้</div>
-            </div>
-            <span style="font-size:9px; font-weight:800; background:#ffe4e6; color:#e11d48; padding:2px 7px; border-radius:8px;">เสี่ยงสูง</span>
-          </div>
+          <div id="need-chips"></div>
+          <div style="font-size:10px; font-weight:800; color:#475569; margin:10px 0 4px;">ประเภทประกันที่ตรงกับความต้องการ</div>
+          <div id="type-checklist"></div>
         </div>
 
         <div class="card">
@@ -576,7 +536,7 @@
               • เบี้ยเริ่มต้น <b>1,000 บาท/เดือน</b> (12,000 บาท/ปี)<br>
               • ใช้สิทธิ์ลดหย่อนภาษีได้เต็มจำนวนตามที่จ่ายจริง
             </div>
-            <button class="btn-blue" style="margin-top:10px; background:#00008F;" onclick="scrollToConsultForm()">สนใจแผนนี้ · ปรึกษาผู้เชี่ยวชาญ</button>
+            <button class="btn-blue" style="margin-top:10px; background:#00008F;" onclick="openConsultModal()">สนใจแผนนี้ · ปรึกษาผู้เชี่ยวชาญ</button>
           </div>
         </div>
 
@@ -611,43 +571,6 @@
           </div>
         </div>
 
-        <div class="card" id="consult-form-box" style="margin-bottom:24px;">
-          <div style="font-size:13.5px; font-weight:850; color:#1e3a8a; margin-bottom:10px; text-align:center;">
-            ปรึกษาผู้เชี่ยวชาญด้านประกันชีวิต
-          </div>
-
-          <label class="field-label">แผนประกันที่สนใจ</label>
-          <input type="text" id="consult-plan-input" class="input-box" value="Life Ready (1,000 บ./เดือน)" readonly style="background:#f1f5f9; font-weight:700; color:#00008F;">
-
-          <label class="field-label">ชื่อ - นามสกุล</label>
-          <input type="text" class="input-box" placeholder="ตัวอย่าง: นายกรุงไทย ตอกย้ำ">
-
-          <label class="field-label">หมายเลขโทรศัพท์ติดต่อ</label>
-          <input type="tel" class="input-box" placeholder="ตัวอย่าง: 081 xxx xxxx">
-
-          <label class="field-label">อีเมล</label>
-          <input type="email" class="input-box" placeholder="ตัวอย่าง: ktaxa@gmail.com">
-
-          <label class="field-label">จังหวัด</label>
-          <select class="input-box" style="color:#475569;">
-            <option value="">เลือกจังหวัด</option>
-            <option value="khonkaen" selected>ขอนแก่น</option>
-            <option value="bangkok">กรุงเทพมหานคร</option>
-            <option value="chiangmai">เชียงใหม่</option>
-            <option value="other">จังหวัดอื่นๆ</option>
-          </select>
-
-          <div style="display:flex; align-items:center; gap:7px; margin:11px 0 6px;">
-            <input type="checkbox" id="chk-terms" style="cursor:pointer;">
-            <label for="chk-terms" style="font-size:9.5px; color:#64748b; cursor:pointer;">
-              การยอมรับเงื่อนไขและข้อกำหนด <span style="color:#0284c7; text-decoration:underline;">อ่านรายละเอียด →</span>
-            </label>
-          </div>
-
-          <button class="btn-blue" style="background:#00008F; margin-top:6px;" onclick="alert('ส่งข้อมูลให้ผู้เชี่ยวชาญ Krungthai-AXA ติดต่อกลับเรียบร้อยแล้วครับ')">
-            ส่งข้อมูลนัดหมายผู้เชี่ยวชาญ
-          </button>
-        </div>
       </div>
 
       <!-- SCREEN 3: INVEST (WEALTHFOLIO) -->
@@ -700,11 +623,164 @@
           สวัสดีครับพี่! ตอนนี้น้องนกกำลังเฝ้าระวังงบรายวันให้อยู่นะครับ หากมีการโอนเงินหมวดไหนเกินงบ น้องนกจะวิเคราะห์ผลกระทบต่อเป้าหมาย Goal ให้ทันทีครับ!
         </div>
       </div>
+      <div class="rich-menu">
+        <button onclick="chatMenu('plan')"><span>📊</span>วิเคราะห์<br>แผนการเงิน</button>
+        <button onclick="chatMenu('insurance')"><span>🛡️</span>ประกัน<br>ผลิตภัณฑ์</button>
+        <button onclick="chatMenu('invest')"><span>📈</span>การลงทุน</button>
+        <button onclick="chatMenu('ask')"><span>💬</span>สอบถาม<br>ช่วยเหลือ</button>
+      </div>
       <div class="chat-input-bar">
         <input type="text" id="chat-user-input" class="chat-input" placeholder="พิมพ์คุยกับน้องนก เช่น ย้าย 100 ไปโปะหนี้..." onkeypress="handleChatEnter(event)">
         <button class="chat-send-btn" onclick="sendUserMessage()">➤</button>
       </div>
     </div>
+
+    <!-- MODAL: ใช้จ่ายรายวัน (pop up) -->
+    <div class="modal-wrap" id="daily-modal">
+      <div class="modal-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b style="font-size:14px; color:#1e293b;">🍚 กินอยู่ & รายวัน</b>
+          <span onclick="closeDailyModal()" style="cursor:pointer; color:#94a3b8; font-weight:bold;">✕</span>
+        </div>
+        <div class="card" style="margin:10px 0 0; box-shadow:none;">
+          <div class="card-head">
+            <span>ใช้จ่ายรายวัน (Daily Expenses)</span>
+            <span style="color:#64748b; font-size:11px;" id="cat-over-flag">ใช้ไป 2,800 / 11,000</span>
+          </div>
+
+          <div class="cat-row">
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:#1e293b; font-weight:700;" id="cat-title-party">สังสรรค์ / ปาร์ตี้</span>
+              <b id="cat-val-party">0 / 1,500 บ.</b>
+            </div>
+            <div class="cat-bar-wrap"><div class="cat-bar" id="cat-bar-party" style="width:0%; background:#0284c7;"></div></div>
+          </div>
+
+          <div class="cat-row">
+            <div style="display:flex; justify-content:space-between;">
+              <span>อาหาร</span>
+              <b id="cat-val-food">1,500 / 4,000 บ.</b>
+            </div>
+            <div class="cat-bar-wrap"><div class="cat-bar" style="width:37.5%;"></div></div>
+          </div>
+
+          <div class="cat-row">
+            <div style="display:flex; justify-content:space-between;">
+              <span>เดินทาง</span>
+              <b>600 / 1,500 บ.</b>
+            </div>
+            <div class="cat-bar-wrap"><div class="cat-bar" style="width:40%;"></div></div>
+          </div>
+
+          <div class="cat-row">
+            <div style="display:flex; justify-content:space-between;">
+              <span>ช้อปปิ้ง</span>
+              <b>500 / 2,000 บ.</b>
+            </div>
+            <div class="cat-bar-wrap"><div class="cat-bar" style="width:25%;"></div></div>
+          </div>
+
+          <div class="cat-row">
+            <div style="display:flex; justify-content:space-between;">
+              <span>อื่นๆ</span>
+              <b>200 / 2,000 บ.</b>
+            </div>
+            <div class="cat-bar-wrap"><div class="cat-bar" style="width:10%;"></div></div>
+          </div>
+        </div>
+
+        <button class="btn-blue" style="margin-top:6px;" onclick="closeDailyModal(); openTransferModal();">โอนจากกล่องนี้ ↗</button>
+        <button class="btn-secondary" onclick="closeDailyModal()">ปิด</button>
+      </div>
+    </div>
+
+    <!-- MODAL: ฟอร์มปรึกษาผู้เชี่ยวชาญ -->
+    <div class="modal-wrap" id="consult-modal">
+        <div class="modal-box" id="consult-form-box">
+          <div style="text-align:right;"><span onclick="closeConsultModal()" style="cursor:pointer;color:#94a3b8;font-weight:bold;">✕</span></div>
+          <div style="font-size:13.5px; font-weight:850; color:#1e3a8a; margin-bottom:10px; text-align:center;">
+            ปรึกษาผู้เชี่ยวชาญด้านประกันชีวิต
+          </div>
+
+          <label class="field-label">แผนประกันที่สนใจ</label>
+          <input type="text" id="consult-plan-input" class="input-box" value="Life Ready (1,000 บ./เดือน)" readonly style="background:#f1f5f9; font-weight:700; color:#00008F;">
+
+          <label class="field-label">ชื่อ - นามสกุล</label>
+          <input type="text" class="input-box" placeholder="ตัวอย่าง: นายกรุงไทย ตอกย้ำ">
+
+          <label class="field-label">หมายเลขโทรศัพท์ติดต่อ</label>
+          <input type="tel" class="input-box" placeholder="ตัวอย่าง: 081 xxx xxxx">
+
+          <label class="field-label">อีเมล</label>
+          <input type="email" class="input-box" placeholder="ตัวอย่าง: ktaxa@gmail.com">
+
+          <label class="field-label">จังหวัด</label>
+          <select class="input-box" style="color:#475569;">
+            <option value="">เลือกจังหวัด</option>
+            <option value="khonkaen" selected>ขอนแก่น</option>
+            <option value="bangkok">กรุงเทพมหานคร</option>
+            <option value="chiangmai">เชียงใหม่</option>
+            <option value="other">จังหวัดอื่นๆ</option>
+          </select>
+
+          <div style="display:flex; align-items:center; gap:7px; margin:11px 0 6px;">
+            <input type="checkbox" id="chk-terms" style="cursor:pointer;" onchange="updateConsultBtn()">
+            <label for="chk-terms" style="font-size:9.5px; color:#64748b; cursor:pointer;">
+              การยอมรับเงื่อนไขและข้อกำหนด <span style="color:#0284c7; text-decoration:underline;">อ่านรายละเอียด →</span>
+            </label>
+          </div>
+
+          <button class="btn-blue" id="consult-submit" disabled style="background:#cbd5e1; margin-top:6px; cursor:not-allowed;" onclick="submitConsult()">
+            ส่งข้อมูลนัดหมายผู้เชี่ยวชาญ
+          </button>
+        </div>
+    </div>
+
+    <!-- MODAL: ต้องการความคุ้มครองด้านไหน -->
+    <div class="modal-wrap" id="need-modal">
+      <div class="modal-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b style="font-size:15px; color:#00008F;">ต้องการความคุ้มครองด้านไหน</b>
+          <span onclick="closeNeedModal()" style="cursor:pointer; color:#94a3b8; font-weight:bold;">✕</span>
+        </div>
+        <div style="font-size:10px; color:#64748b; margin:4px 0 4px;">เลือกได้มากกว่า 1 ข้อ</div>
+        <div id="need-list"></div>
+        <button class="btn-blue" style="background:#00008F; margin-top:14px;" onclick="confirmNeeds()">ยืนยัน</button>
+      </div>
+    </div>
+
+    <!-- MODAL: แจ้งเตือนก่อนทำธุรกรรม -->
+    <div class="modal-wrap" id="impact-modal">
+      <div class="modal-box">
+        <div style="font-size:13px; font-weight:850; color:#1e3a8a; text-align:center; margin-bottom:10px;">แจ้งเตือนก่อนทำธุรกรรม</div>
+        <div style="background:#fff1f2; border:1.5px solid #fecdd3; border-radius:16px; padding:11px; display:flex; gap:10px; align-items:flex-start;">
+          <div style="font-size:20px;">⚠️</div>
+          <div>
+            <div style="font-size:12px; font-weight:850; color:#9f1239;">ปาร์ตี้เกินไปแล้วนะ! (เกินงบ 100 บ.)</div>
+            <div style="font-size:10.5px; color:#be123c; margin-top:3px; line-height:1.45;">ระบบ Box Cash พบยอดสังสรรค์จ่าย 1,600 บ. (เกินโควตา 100 บ.) <b>ส่งผลให้เป้าหมายปลดหนี้เลื่อนออกไปอีก 2 เดือน!</b></div>
+          </div>
+        </div>
+        <div style="font-size:12px; font-weight:850; color:#1e3a8a; text-align:center; margin:14px 0 8px;">แจ้งเตือนผลกระทบต่อเป้าหมาย</div>
+        <div style="background:#fff; border:1.5px solid #00A3E0; border-radius:16px; padding:11px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="goal-tag">🎯 Goal ปลดหนี้บัตรเครดิต KTB</span>
+            <span style="font-size:10.5px; font-weight:800; color:#e11d48;">อีก 11 เดือน (เลื่อนออกไป 2 เดือน)</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; margin-top:6px;">ยอดหนี้คงค้าง 168,000 บาท</div>
+          <div style="display:flex; justify-content:space-between; font-size:10.5px; margin-top:3px; color:#64748b;">
+            <span>ชำระรอบนี้: <b style="color:#0f172a;">17,900</b> บ./เดือน</span>
+            <span style="font-weight:700; color:#f59e0b;">ภาระหนี้ 44.7% (DSR)</span>
+          </div>
+          <div style="height:6px; background:#e2e8f0; border-radius:10px; margin-top:8px; overflow:hidden;"><div style="width:52%; height:100%; background:#e11d48;"></div></div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button class="btn-blue" style="background:#fff; color:#475569; border:1.5px solid #cbd5e1;" onclick="cancelTransfer()">Cancel</button>
+          <button class="btn-blue" onclick="approveTransfer()">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
 
     <!-- MODAL 1: โอนเงิน -->
     <div class="modal-wrap" id="transfer-modal">
@@ -758,10 +834,6 @@
         <span class="nav-dot">⌂</span>
         <span>หน้าหลัก</span>
       </button>
-      <button class="nav-btn" id="btn-overview" onclick="navTo('overview')">
-        <span class="nav-dot">◔</span>
-        <span>ภาพรวม</span>
-      </button>
       <button class="nav-btn" id="btn-insurance" onclick="navTo('insurance')">
         <span class="nav-dot">◈</span>
         <span>แผนประกัน</span>
@@ -769,6 +841,10 @@
       <button class="nav-btn" id="btn-invest" onclick="navTo('invest')">
         <span class="nav-dot">↗</span>
         <span>การลงทุน</span>
+      </button>
+      <button class="nav-btn" id="btn-overview" onclick="navTo('overview')">
+        <span class="nav-dot">◔</span>
+        <span>ภาพรวม</span>
       </button>
     </div>
   </div><!-- /.phone -->
@@ -873,59 +949,82 @@
       }
     }
 
+    let pendingTransfer = 0;
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+    function updateCashbox() {
+      document.getElementById('cashbox-total-txt').innerHTML = `${cashboxBalance.toLocaleString()} <small>บาท</small>`;
+    }
+    function openDailyModal() { document.getElementById('daily-modal').style.display = 'flex'; }
+    function closeDailyModal() { document.getElementById('daily-modal').style.display = 'none'; }
+
     function confirmTransfer() {
       const amt = parseInt(document.getElementById('tf-amount-input').value) || 0;
-      if (amt <= 0) {
-        alert('กรุณากรอกจำนวนเงิน');
-        return;
-      }
-
+      if (amt <= 0) { showToast('กรุณากรอกจำนวนเงิน'); return; }
       closeTransferModal();
-
-      cashboxBalance -= amt;
-      document.getElementById('cashbox-total-txt').innerHTML = `${cashboxBalance.toLocaleString()} <small>บาท</small>`;
-
       if (currentSelectedCategory === 'party' && amt >= 1600) {
-        isOverspent = true;
-
-        const alertBox = document.getElementById('crm-overspend-alert');
-        alertBox.style.display = 'flex';
-
-        document.getElementById('cat-title-party').innerHTML = 'สังสรรค์ / ปาร์ตี้ <span style="color:#e11d48;font-size:9.5px;">(เกินงบ 100 บ.)</span>';
-        document.getElementById('cat-title-party').style.color = '#e11d48';
-        document.getElementById('cat-val-party').innerText = '1,600 / 1,500 บ.';
-        document.getElementById('cat-val-party').style.color = '#e11d48';
-        document.getElementById('cat-bar-party').style.width = '100%';
-        document.getElementById('cat-bar-party').style.background = '#e11d48';
-        document.getElementById('cat-over-flag').innerText = 'ใช้ไป 4,400 / 9,000 (เกินงบ 100 บ.)';
-        document.getElementById('cat-over-flag').style.color = '#e11d48';
-
-        document.getElementById('pocket-daily-val').innerHTML = '4,600<br><span class="box-cash-target">คงเหลือ</span>';
-        document.getElementById('daily-allowance-txt').innerHTML = '255 <span style="font-size:14px; color:#64748b; font-weight:600;">บาท</span>';
-        document.getElementById('daily-remain-txt').innerText = 'คงเหลือ 4,600 บาท จากงบกินอยู่ 9,000 บาท';
-
-        document.getElementById('goal-months-badge').innerText = 'อีก 11 เดือน (เลื่อนออกไป 2 เดือน)';
-        document.getElementById('goal-months-badge').style.color = '#e11d48';
-        document.getElementById('debt-pay-rate').innerText = '17,900';
-        document.getElementById('dsr-label').innerText = 'ภาระหนี้ 44.7% (DSR)';
-        document.getElementById('dsr-label').style.color = '#f59e0b';
-        document.getElementById('goal-progress-fill').style.width = '52%';
-        document.getElementById('goal-progress-fill').style.background = '#e11d48';
-
-        document.getElementById('bar-daily').style.width = '26%';
-        document.getElementById('bar-debt').style.width = '41.5%';
-        renderPieChart(chartDataOverspent);
-
-        const msgBox = document.getElementById('chat-messages');
-        const bMsg = document.createElement('div');
-        bMsg.className = 'msg msg-bot';
-        bMsg.innerHTML = `⚠️ <b>แจ้งเตือนด่วน:</b> น้องนกตรวจพบการโอนเงินหมวดปาร์ตี้ 1,600 บาท ทำให้เกินงบมา 100 บาท ส่งผลให้แผนปลดหนี้ของพี่เลื่อนออกไปอีก <b>2 เดือนเต็ม</b> ครับ! แนะนำให้กดปุ่มย้าย 100 บาทไปโปะหนี้เพื่อดึงแผนกลับมาครับ`;
-        msgBox.appendChild(bMsg);
-
-        alert(`โอนเงินสำเร็จ 1,600 บาท!\n\n⚠️ CRM Alert: ตรวจพบยอดสังสรรค์เกินงบ 100 บาท เชื่อมโยงระบบทำให้เป้าหมายปลดหนี้เลื่อนออกไป 2 เดือน`);
+        pendingTransfer = amt;
+        document.getElementById('impact-modal').style.display = 'flex';
       } else {
-        alert(`โอนเงินสำเร็จ ${amt.toLocaleString()} บาท จากหมวด ${currentSelectedCategory}`);
+        cashboxBalance -= amt;
+        updateCashbox();
+        showToast(`โอนเงินสำเร็จ ${amt.toLocaleString()} บาท`);
       }
+    }
+
+    function cancelTransfer() {
+      pendingTransfer = 0;
+      document.getElementById('impact-modal').style.display = 'none';
+      showToast('โอนเงินไม่สำเร็จ · ยกเลิกรายการแล้ว');
+    }
+
+    function approveTransfer() {
+      document.getElementById('impact-modal').style.display = 'none';
+      cashboxBalance -= pendingTransfer;
+      updateCashbox();
+      isOverspent = true;
+
+      document.getElementById('crm-overspend-alert').style.display = 'flex';
+
+      document.getElementById('cat-title-party').innerHTML = 'สังสรรค์ / ปาร์ตี้ <span style="color:#e11d48;font-size:9.5px;">(เกินงบ 100 บ.)</span>';
+      document.getElementById('cat-title-party').style.color = '#e11d48';
+      document.getElementById('cat-val-party').innerText = '1,500 / 1,500 บ.';
+      document.getElementById('cat-val-party').style.color = '#e11d48';
+      document.getElementById('cat-bar-party').style.width = '100%';
+      document.getElementById('cat-bar-party').style.background = '#e11d48';
+      document.getElementById('cat-over-flag').innerText = 'ใช้ไป 4,400 / 11,000';
+      document.getElementById('cat-over-flag').style.color = '#e11d48';
+
+      document.getElementById('pocket-daily-val').innerHTML = '4,600<br><span class="box-cash-target">คงเหลือ</span>';
+      document.getElementById('daily-allowance-txt').innerHTML = '255 <span style="font-size:14px; color:#64748b; font-weight:600;">บาท</span>';
+      document.getElementById('daily-remain-txt').innerText = 'คงเหลือ 4,600 บาท จากงบกินอยู่ 9,000 บาท';
+
+      document.getElementById('goal-months-badge').innerText = 'อีก 11 เดือน (เลื่อนออกไป 2 เดือน)';
+      document.getElementById('goal-months-badge').style.color = '#e11d48';
+      document.getElementById('debt-pay-rate').innerText = '17,900';
+      document.getElementById('dsr-label').innerText = 'ภาระหนี้ 44.7% (DSR)';
+      document.getElementById('dsr-label').style.color = '#f59e0b';
+      document.getElementById('goal-progress-fill').style.width = '52%';
+      document.getElementById('goal-progress-fill').style.background = '#e11d48';
+
+      document.getElementById('bar-daily').style.width = '26%';
+      document.getElementById('bar-debt').style.width = '41.5%';
+      renderPieChart(chartDataOverspent);
+
+      const msgBox = document.getElementById('chat-messages');
+      const bMsg = document.createElement('div');
+      bMsg.className = 'msg msg-bot';
+      bMsg.innerHTML = '⚠️ <b>แจ้งเตือนด่วน:</b> น้องนกตรวจพบการโอนเงินหมวดปาร์ตี้ 1,600 บาท ทำให้เกินงบมา 100 บาท ส่งผลให้แผนปลดหนี้ของพี่เลื่อนออกไปอีก <b>2 เดือนเต็ม</b> ครับ! แนะนำให้กดปุ่มย้าย 100 บาทไปโปะหนี้เพื่อดึงแผนกลับมาครับ';
+      msgBox.appendChild(bMsg);
+
+      showToast('โอนเงินสำเร็จ 1,600 บาท');
+      openDailyModal();
     }
 
     function resolveOverspend() {
@@ -957,7 +1056,7 @@
       document.getElementById('cat-over-flag').style.color = '#16a34a';
 
       renderPieChart(chartDataImage2);
-      alert('ย้าย 100 บาท ไปยังกล่องปลดหนี้เรียบร้อย! เป้าหมายปลดหนี้กลับมาสำเร็จใน 9 เดือนตามเดิมแล้วครับ');
+      showToast('ย้าย 100 บาทไปโปะหนี้แล้ว · เป้าหมายกลับมา 9 เดือนตามเดิม');
     }
 
     function dismissAlert() {
@@ -1153,6 +1252,19 @@
       document.getElementById('main-goal-card').scrollIntoView({ behavior: 'smooth' });
     }
 
+    function lifeHighlights() {
+      const items = [
+        'ให้ความคุ้มครองชีวิตยาวนานตลอดชีพ (ครบอายุ 99 ปี)',
+        'เลือกกำหนดระยะเวลาชำระเบี้ยได้หลายทางถึง 4 ระยะ คือ 6 ปี, 12 ปี, 18 ปี และครบอายุ 99 ปี',
+        'ทุนประกันภัยขั้นต่ำเพียง 150,000 และมีส่วนลดเบี้ยกรณีทุนประกันสูง',
+        'สามารถแนบสัญญาเพิ่มเติมอื่นๆ ที่ตอบโจทย์ทุกความต้องการของชีวิต',
+        'เบี้ยประกันภัย สามารถใช้ลดหย่อนภาษีได้สูงสุด 100,000 บาทต่อปี ตามเงื่อนไขของกรมสรรพากร'
+      ];
+      return '<b style="color:#00008F; font-size:11.5px;">จุดเด่นผลิตภัณฑ์</b>' +
+        items.map(t => '<div style="display:flex; gap:7px; margin-top:6px;"><span style="color:#0284c7; font-weight:900;">✔</span><span>' + t + '</span></div>').join('') +
+        '<div style="margin-top:9px; padding:8px; background:#f1f5f9; border-radius:10px; font-size:9.5px; color:#475569;"><b style="color:#be123c;">หมายเหตุ</b> ผู้ซื้อควรทำความเข้าใจในรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง</div>';
+    }
+
     const insProductsData = {
       lifeready: {
         name: 'Life Ready (คุ้มครองชีวิตตลอดชีพ)',
@@ -1160,9 +1272,7 @@
         badge: 'แนะนำสำหรับคนมีหนี้',
         premiumYear: 12000,
         formLabel: 'Life Ready (1,000 บ./เดือน)',
-        points: `• วงเงินคุ้มครองชีวิตเริ่มต้น <b>500,000 บาท</b> (ครอบคลุมยอดหนี้ทั้งหมด)<br>
-                 • เบี้ยเริ่มต้น <b>1,000 บาท/เดือน</b> (12,000 บาท/ปี)<br>
-                 • ลดหย่อนภาษีได้เต็มจำนวน 100% ตามที่จ่ายจริง`
+        points: lifeHighlights()
       },
       ilink: {
         name: 'iLink (ประกันชีวิตควบการลงทุน)',
@@ -1214,16 +1324,70 @@
       document.getElementById('tax-remain-quota').innerText = remain.toLocaleString();
     }
 
-    function scrollToConsultForm() {
-      const formBox = document.getElementById('consult-form-box');
-      if (formBox) {
-        formBox.scrollIntoView({ behavior: 'smooth' });
-        formBox.style.border = '1.5px solid #00008F';
-        setTimeout(() => { formBox.style.border = '1px solid #ecece8'; }, 1500);
-      }
+    function openConsultModal() {
+      document.getElementById('chk-terms').checked = false;
+      updateConsultBtn();
+      document.getElementById('consult-modal').style.display = 'flex';
+    }
+    function closeConsultModal() { document.getElementById('consult-modal').style.display = 'none'; }
+    function updateConsultBtn() {
+      const ok = document.getElementById('chk-terms').checked;
+      const b = document.getElementById('consult-submit');
+      b.disabled = !ok;
+      b.style.background = ok ? '#00008F' : '#cbd5e1';
+      b.style.cursor = ok ? 'pointer' : 'not-allowed';
+    }
+    function submitConsult() {
+      closeConsultModal();
+      showToast('ส่งข้อมูลให้ผู้เชี่ยวชาญ Krungthai-AXA ติดต่อกลับเรียบร้อยแล้ว');
+    }
+
+    const needsList = [
+      { id: 'life', label: 'คุ้มครองตลอดชีพ', type: 'life' },
+      { id: 'refund', label: 'รับเงินคืนเมื่อครบสัญญา', type: 'life' },
+      { id: 'med', label: 'ค่ารักษาพยาบาล', type: 'health' },
+      { id: 'asset', label: 'คุ้มครองทรัพย์สิน', type: 'asset' },
+      { id: 'acc', label: 'อุบัติเหตุ', type: 'acc' },
+      { id: 'crit', label: 'โรคร้ายแรง', type: 'crit' }
+    ];
+    const typeList = [
+      { t: 'health', label: 'ประกันสุขภาพสำหรับค่ารักษาพยาบาล' },
+      { t: 'acc', label: 'ประกันอุบัติเหตุ' },
+      { t: 'crit', label: 'ประกันโรคร้ายแรง' },
+      { t: 'life', label: 'ประกันชีวิต' },
+      { t: 'asset', label: 'ประกันทรัพย์สิน' }
+    ];
+    let selectedNeeds = ['life', 'refund'];
+    let needShown = false;
+
+    function openNeedModal() {
+      document.getElementById('need-list').innerHTML = needsList.map(n =>
+        `<label class="need-row"><input type="checkbox" id="need-${n.id}" ${selectedNeeds.includes(n.id) ? 'checked' : ''}><span>${n.label}</span></label>`
+      ).join('');
+      document.getElementById('need-modal').style.display = 'flex';
+    }
+    function closeNeedModal() { document.getElementById('need-modal').style.display = 'none'; }
+    function confirmNeeds() {
+      selectedNeeds = needsList.filter(n => document.getElementById('need-' + n.id).checked).map(n => n.id);
+      closeNeedModal();
+      renderNeeds();
+      setTimeout(() => {
+        document.getElementById('ins-product-detail').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    }
+    function renderNeeds() {
+      const chosen = needsList.filter(n => selectedNeeds.includes(n.id));
+      document.getElementById('need-chips').innerHTML = chosen.length
+        ? chosen.map(n => `<span class="need-chip">${n.label}</span>`).join('')
+        : '<span style="font-size:10px; color:#94a3b8;">ยังไม่ได้เลือกความคุ้มครอง</span>';
+      const types = chosen.map(n => n.type);
+      document.getElementById('type-checklist').innerHTML = typeList.map(t =>
+        `<div class="type-row"><span class="chk ${types.includes(t.t) ? 'on' : ''}">${types.includes(t.t) ? '✓' : ''}</span><span>${t.label}</span></div>`
+      ).join('');
     }
 
     function navTo(tab) {
+      if (tab === 'insurance' && !needShown) { needShown = true; openNeedModal(); }
       document.getElementById('view-home').style.display = 'none';
       document.getElementById('view-overview').style.display = 'none';
       document.getElementById('view-insurance').style.display = 'none';
@@ -1240,6 +1404,40 @@
     function toggleAI() {
       const d = document.getElementById('ai-drawer');
       d.style.display = (d.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function chatReply(userText, botHtml) {
+      const msgBox = document.getElementById('chat-messages');
+      const u = document.createElement('div');
+      u.className = 'msg msg-user';
+      u.innerText = userText;
+      msgBox.appendChild(u);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'msg msg-bot';
+        b.innerHTML = botHtml;
+        msgBox.appendChild(b);
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }, 400);
+    }
+    function chatMenu(kind) {
+      if (kind === 'plan') {
+        const months = document.getElementById('goal-months-badge').innerText;
+        const rate = document.getElementById('debt-pay-rate').innerText;
+        const dsr = document.getElementById('dsr-label').innerText;
+        chatReply('วิเคราะห์แผนการเงิน',
+          `📊 <b>วิเคราะห์แผนการเงินของพี่</b><br>• หนี้บัตรเครดิตคงค้าง 168,000 บาท<br>• ชำระ ${rate} บ./เดือน<br>• ${months}<br>• ${dsr}<br><button class="chat-link-btn" onclick="toggleAI(); navTo('overview')">ดูภาพรวมเงินเดือน</button>`);
+      } else if (kind === 'insurance') {
+        chatReply('ประกัน / ผลิตภัณฑ์',
+          '🛡️ น้องนกช่วยเช็กความคุ้มครองให้ได้ครับ เลือกความคุ้มครองที่ต้องการ แล้วน้องนกจะแนะนำแผนประกัน Krungthai-AXA ที่เหมาะกับเป้าหมายปลดหนี้ครับ<br><button class="chat-link-btn" onclick="toggleAI(); navTo(\'insurance\')">เลือกความคุ้มครอง</button>');
+      } else if (kind === 'invest') {
+        chatReply('การลงทุน',
+          '📈 แนะนำตัดเงินส่วนเกิน 1,500 บ./เดือน ไป DCA ใน <b>KT-MONEY</b> และ <b>KT-PRECIOUS</b> ผ่าน WealthFolio เพื่อสะสมเงินสำรองฉุกเฉิน 3 เดือนครับ<br><button class="chat-link-btn" onclick="toggleAI(); navTo(\'invest\')">ดูพอร์ตการลงทุน</button>');
+      } else {
+        chatReply('สอบถาม / ช่วยเหลือ', '💬 พิมพ์คำถามได้เลยครับ เช่น "ย้าย 100 ไปโปะหนี้" หรือสอบถามเรื่องแผนการเงิน ประกัน และการลงทุน');
+        document.getElementById('chat-user-input').focus();
+      }
     }
 
     function handleChatEnter(e) { if (e.key === 'Enter') sendUserMessage(); }
@@ -1271,6 +1469,8 @@
     window.onload = function() {
       renderPieChart(chartDataImage2);
       recalcDebtSurvey();
+      renderNeeds();
+      document.getElementById('ins-prod-points').innerHTML = insProductsData.lifeready.points;
     };
   </script>
 </body>
