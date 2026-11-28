@@ -147,6 +147,13 @@
     .ins-detail-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
     .box-badge { font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; display: inline-block; margin-left: 5px; vertical-align: middle; }
 
+    .ins-carousel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:none}
+    .ins-carousel::-webkit-scrollbar{display:none}
+    .ins-chip-card{flex:0 0 118px;scroll-snap-align:start;border:1.5px solid #e2e8f0;border-radius:14px;padding:10px;background:#fff;cursor:pointer;transition:.2s}
+    .ins-chip-card.active{border-color:#00008F;background:#eff6ff}
+    .ins-chip-icon{font-size:22px;margin-bottom:4px}
+    .ins-chip-name{font-size:10.5px;font-weight:850;color:#1e293b;line-height:1.3}
+    .ins-chip-tag{font-size:9px;color:#64748b;margin-top:3px}
     .toast{position:absolute;left:18px;right:18px;bottom:78px;background:#0f172a;color:#fff;padding:10px 12px;border-radius:12px;font-size:11px;z-index:90;display:none;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
     .rich-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:linear-gradient(135deg,#0f3d4c,#14586b);padding:8px 6px}
     .rich-menu button{background:none;border:0;color:#fde68a;font-size:9.5px;font-weight:800;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:3px 1px}
@@ -537,6 +544,11 @@
             </div>
             <button class="btn-blue" style="margin-top:10px; background:#00008F;" onclick="openConsultModal()">สนใจแผนนี้ · ปรึกษาผู้เชี่ยวชาญ</button>
           </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:11px; font-weight:800; color:#334155; margin-bottom:6px;">เลือกเพิ่มความคุ้มครองอื่น ๆ <span style="font-weight:600; color:#94a3b8;">· เลื่อนดู →</span></div>
+            <div class="ins-carousel" id="ins-carousel"></div>
+          </div>
         </div>
       </div>
 
@@ -625,10 +637,10 @@
 
           <div class="cat-row">
             <div style="display:flex; justify-content:space-between;">
-              <span>อาหาร</span>
+              <span id="cat-title-food">อาหาร</span>
               <b id="cat-val-food">1,500 / 4,000 บ.</b>
             </div>
-            <div class="cat-bar-wrap"><div class="cat-bar" style="width:37.5%;"></div></div>
+            <div class="cat-bar-wrap"><div class="cat-bar" id="cat-bar-food" style="width:37.5%;"></div></div>
           </div>
 
           <div class="cat-row">
@@ -961,10 +973,13 @@
 
       document.getElementById('cat-title-party').innerHTML = 'สังสรรค์ / ปาร์ตี้ <span style="color:#e11d48;font-size:9.5px;">(เกินงบ 100 บ.)</span>';
       document.getElementById('cat-title-party').style.color = '#e11d48';
-      document.getElementById('cat-val-party').innerText = '1,500 / 1,500 บ.';
+      document.getElementById('cat-val-party').innerText = '1,600 / 1,500 บ.';
       document.getElementById('cat-val-party').style.color = '#e11d48';
       document.getElementById('cat-bar-party').style.width = '100%';
       document.getElementById('cat-bar-party').style.background = '#e11d48';
+      document.getElementById('cat-title-food').innerText = 'อาหาร';
+      document.getElementById('cat-val-food').innerText = '1,500 / 4,000 บ.';
+      document.getElementById('cat-bar-food').style.width = '37.5%';
       document.getElementById('cat-over-flag').innerText = 'ใช้ไป 4,400 / 11,000';
       document.getElementById('cat-over-flag').style.color = '#e11d48';
 
@@ -1011,22 +1026,25 @@
       document.getElementById('pocket-debt-val').innerHTML = '18,000<br><span class="box-cash-target">บาท</span>';
       document.getElementById('pocket-debt-bar').style.width = '58%';
 
-      // เงินที่โอนปาร์ตี้ออกไปแล้วไม่กลับมา และเงิน 100 ที่ย้ายไปโปะหนี้ต้องออกจากกล่องรายวัน: 4,600 - 100 = 4,500
-      document.getElementById('pocket-daily-val').innerHTML = '4,500<br><span class="box-cash-target">คงเหลือ</span>';
-      document.getElementById('pocket-daily-meta').innerText = 'ใช้ได้วันละ 250 บ. (จากงบ 9,000 บ.)';
-      document.getElementById('daily-allowance-txt').innerHTML = '250 <span style="font-size:14px; color:#64748b; font-weight:600;">บาท</span>';
-      document.getElementById('daily-remain-txt').innerText = 'คงเหลือ 4,500 บาท จากงบกินอยู่ 9,000 บาท (ย้าย 100 ไปโปะหนี้แล้ว)';
+      // ยอดรวมกล่องรายวันยังเป็น 4,600 (เงินที่จ่ายไปแล้วไม่คืน) แค่ดึง 100 จากหมวดอาหารมาชดเชยหมวดปาร์ตี้
+      document.getElementById('pocket-daily-val').innerHTML = '4,600<br><span class="box-cash-target">คงเหลือ</span>';
+      document.getElementById('pocket-daily-meta').innerText = 'ใช้ได้วันละ 255 บ. (จากงบ 9,000 บ.)';
+      document.getElementById('daily-allowance-txt').innerHTML = '255 <span style="font-size:14px; color:#64748b; font-weight:600;">บาท</span>';
+      document.getElementById('daily-remain-txt').innerText = 'คงเหลือ 4,600 บาท จากงบกินอยู่ 9,000 บาท (ดึง 100 จากค่าอาหารมาชดเชยปาร์ตี้)';
 
-      document.getElementById('cat-title-party').innerText = 'สังสรรค์ / ปาร์ตี้ (คุมงบชดเชยแล้ว)';
+      document.getElementById('cat-title-party').innerHTML = 'สังสรรค์ / ปาร์ตี้ <span style="color:#16a34a;font-size:9.5px;">(ดึง 100 จากค่าอาหาร)</span>';
       document.getElementById('cat-title-party').style.color = '#1e293b';
-      document.getElementById('cat-val-party').innerText = '1,500 / 1,500 บ.';
+      document.getElementById('cat-val-party').innerText = '1,600 / 1,600 บ.';
       document.getElementById('cat-val-party').style.color = '#1e293b';
       document.getElementById('cat-bar-party').style.background = '#0284c7';
-      document.getElementById('cat-over-flag').innerText = 'ย้าย 100 ไปโปะหนี้แล้ว';
+      document.getElementById('cat-title-food').innerHTML = 'อาหาร <span style="color:#16a34a;font-size:9.5px;">(โอนไปปาร์ตี้ 100)</span>';
+      document.getElementById('cat-val-food').innerText = '1,500 / 3,900 บ.';
+      document.getElementById('cat-bar-food').style.width = '38.5%';
+      document.getElementById('cat-over-flag').innerText = 'ใช้ไป 4,400 / 11,000 · ปรับงบแล้ว';
       document.getElementById('cat-over-flag').style.color = '#16a34a';
 
       renderPieChart(chartDataImage2);
-      showToast('ย้าย 100 บาทจากกล่องรายวันไปโปะหนี้แล้ว · เป้าหมายกลับมา 9 เดือนตามเดิม');
+      showToast('ดึง 100 บาทจากค่าอาหารมาชดเชยปาร์ตี้แล้ว · เป้าหมายกลับมา 9 เดือนตามเดิม');
     }
 
     function dismissAlert() {
@@ -1058,7 +1076,7 @@
         tabA.classList.remove('active');
 
         banner.className = 'mode-status-banner mode-before';
-        bannerText.innerHTML = '⚠️ ก่อนวางแผน: จ่ายตามยอดขั้นต่ำ 12,000 บ. (ปลดหนี้ช้า 14 เดือน) <b>ไม่มีเงินออม ไม่มีประกัน</b>';
+        bannerText.innerHTML = '⚠️ ก่อนวางแผน: จ่ายตามยอดขั้นต่ำ 12,000 บ. (ปลดหนี้ช้า 14 เดือน) <b>ไม่มีเงินออม ไม่มีประกันชีวิต (เสี่ยงสูงถ้าเจ็บป่วยทำงานไม่ได้)</b>';
 
         document.getElementById('crm-overspend-alert').style.display = 'none';
 
@@ -1094,9 +1112,9 @@
         iconIns.style.background = '#f1f5f9';
         iconIns.style.color = '#94a3b8';
         iconIns.innerText = '🔒';
-        nameIns.innerText = 'ประกันความเสี่ยง (ไม่มี)';
+        nameIns.innerText = 'ประกันชีวิต (ไม่มี)';
         nameIns.style.color = '#94a3b8';
-        metaIns.innerText = 'เสี่ยงหลุดแผนหากเจ็บป่วย';
+        metaIns.innerText = 'เสี่ยงสูง ถ้าเจ็บป่วยทำงานไม่ได้';
         barIns.style.width = '0%';
         valIns.innerHTML = '0<br><span class="box-cash-target">บาท</span>';
 
@@ -1279,9 +1297,73 @@
       }
     };
 
-    function selectInsProduct(key) {
+    // รายการแผนเพิ่มเติม (แสดงเฉพาะชื่อ ไม่ใช้รูปภาพ)
+    const insNote = '<div style="margin-top:9px; padding:8px; background:#f1f5f9; border-radius:10px; font-size:9.5px; color:#475569;"><b style="color:#be123c;">หมายเหตุ</b> ผู้ซื้อควรทำความเข้าใจในรายละเอียดความคุ้มครองและเงื่อนไขก่อนตัดสินใจทำประกันภัยทุกครั้ง</div>';
+    function insPoints(items) {
+      return '<b style="color:#00008F; font-size:11.5px;">จุดเด่นผลิตภัณฑ์</b>' +
+        items.map(t => '<div style="display:flex; gap:7px; margin-top:6px;"><span style="color:#0284c7; font-weight:900;">✔</span><span>' + t + '</span></div>').join('') + insNote;
+    }
+    const extraInsList = [
+      {
+        key: 'lifeprotect', icon: '🛡️', name: 'ไลฟ์ โพรเทค+', tag: 'แบบประกันตลอดชีพ',
+        sub: 'พลัสชีวิตให้พร้อม คุ้มครองสองเท่า', badge: 'ตลอดชีพ',
+        points: insPoints([
+          '<b>เพิ่มความคุ้มครองในช่วงเวลาสำคัญ</b> เลือก Protection Booster เพิ่มความคุ้มครองชีวิตอีก 50% หรือ 100% ของจำนวนเงินเอาประกันภัย ตั้งแต่ปีแรกจนก่อนอายุ 60 ปี',
+          '<b>ความคุ้มครองชีวิตยาวนานตลอดชีพ</b> วางแผนการชำระเบี้ย 9 ปี 19 ปี หรือชำระถึงอายุ 99 ปี',
+          '<b>สิทธิประโยชน์ทางภาษี</b> เบี้ยประกันชีวิตใช้สิทธิลดหย่อนภาษีได้สูงสุด 100,000 บาทต่อปี ตามเงื่อนไขของกรมสรรพากร'
+        ])
+      },
+      {
+        key: 'globalsavings', icon: '💰', name: 'โกลบอล เซฟวิ่งส์ พลัส 25/5', tag: 'สะสมทรัพย์ อินเด็กซ์ ลิงค์',
+        sub: 'ประกันชีวิตแบบสะสมทรัพย์ (แบบมีผลตอบแทนตามดัชนีอ้างอิง)', badge: 'สะสมทรัพย์',
+        points: insPoints([
+          '<b>วางแผนอนาคตได้อย่างคล่องตัว</b> ชำระเบี้ยสั้น 5 ปี คุ้มครอง 25 ปี รับเงินคืนทุกปี พร้อมโอกาสรับผลตอบแทนตามดัชนีอ้างอิงในปีกรมธรรม์ที่ 10, 15, 20 และเมื่อครบกำหนดสัญญา',
+          '<b>อีกขั้นของการวางแผนการเงิน</b> มีโอกาสรับผลตอบแทนเพิ่มจากดัชนีอ้างอิงระดับโลก Citi Grandmaster RC5 Index',
+          '<b>วางแผนภาษีได้อย่างคุ้มค่า</b> ใช้สิทธิลดหย่อนภาษีได้สูงสุด 100,000 บาท/ปี ตามหลักเกณฑ์กรมสรรพากร'
+        ])
+      },
+      {
+        key: 'icare', icon: '🩺', name: 'iCare', tag: 'ประกันโรคร้ายแรง',
+        sub: 'นิยามใหม่กับแผนประกันโรคร้ายแรง', badge: 'โรคร้ายแรง',
+        points: insPoints([
+          '<b>คุ้มครองโรคร้ายแรง 90 โรค</b> ครอบคลุม 5 กลุ่มโรค ทุกระยะ',
+          '<b>เคลมได้หลายครั้ง</b> สูงสุดถึง 5 เท่าของจำนวนเงินเอาประกันภัย',
+          '<b>เพิ่มความคุ้มครองอีก 10 โรคสำหรับสมาชิกตัวน้อย</b> คุ้มครองสูงสุด 6 เท่าของจำนวนเงินเอาประกันภัย สำหรับเด็กอายุ 1 เดือน – 18 ปี'
+        ])
+      },
+      {
+        key: 'accident', icon: '🚑', name: 'ประกันอุบัติเหตุส่วนบุคคล', tag: 'คุ้มครองอุบัติเหตุ 24 ชม.',
+        sub: 'ใช้ชีวิตได้อย่างมั่นใจ พร้อมตัวเลือกความคุ้มครองที่หลากหลาย', badge: 'อุบัติเหตุ',
+        points: insPoints([
+          '<b>เพิ่มความมั่นใจในทุกก้าวชีวิต</b> คุ้มครองอุบัติเหตุทั่วโลก ตลอด 24 ชั่วโมง',
+          '<b>ความคุ้มครองที่หลากหลาย</b> การสูญเสียชีวิต อวัยวะ สายตา ทุพพลภาพ ค่าชดเชยรายได้ รวมถึงค่ารักษาพยาบาล',
+          '<b>ความอุ่นใจที่มากกว่า</b> รับเพิ่ม 5% ทุกปีของวงเงินความคุ้มครองการเสียชีวิต อวัยวะ ทุพพลภาพถาวร สูงสุดไม่เกิน 25% ของจำนวนเงินเอาประกันภัย'
+        ])
+      },
+      {
+        key: 'retireready', icon: '🌅', name: 'RetireReady 85', tag: 'ประกันบำนาญ',
+        sub: 'เกษียณใกล้หรือไกล ก็วางแผนได้ตั้งแต่วันนี้', badge: 'บำนาญ',
+        points: insPoints([
+          '<b>เริ่มวางแผนได้ทุกช่วงวัย</b> พร้อมรับความคุ้มครองและเงินบำนาญยาวนานไปจนถึงอายุ 85 ปี',
+          '<b>มีรายได้หลังเกษียณที่แน่นอน</b> รับเงินบำนาญตั้งแต่อายุ 60-85 ปี สูงสุดถึง 25% ของจำนวนเงินเอาประกันภัย',
+          '<b>สมัครง่าย</b> ไม่ต้องตรวจสุขภาพและไม่ต้องตอบคำถามสุขภาพ'
+        ])
+      }
+    ];
+    extraInsList.forEach(x => {
+      insProductsData[x.key] = { name: x.name, sub: x.sub, badge: x.badge, premiumYear: 0, formLabel: x.name, points: x.points };
+    });
+    function renderInsCarousel() {
+      document.getElementById('ins-carousel').innerHTML = extraInsList.map(x =>
+        `<div class="ins-chip-card" data-key="${x.key}" onclick="selectInsProduct('${x.key}', true)"><div class="ins-chip-icon">${x.icon}</div><div class="ins-chip-name">${x.name}</div><div class="ins-chip-tag">${x.tag}</div></div>`
+      ).join('');
+    }
+
+    function selectInsProduct(key, fromCarousel) {
       document.querySelectorAll('.ins-tab').forEach(t => t.classList.remove('active'));
-      document.getElementById('ins-tab-' + key).classList.add('active');
+      const tabEl = document.getElementById('ins-tab-' + key);
+      if (tabEl) tabEl.classList.add('active');
+      document.querySelectorAll('.ins-chip-card').forEach(c => c.classList.toggle('active', c.dataset.key === key));
 
       const data = insProductsData[key];
       document.getElementById('ins-prod-name').innerText = data.name;
@@ -1289,6 +1371,7 @@
       document.getElementById('ins-prod-badge').innerText = data.badge;
       document.getElementById('ins-prod-points').innerHTML = data.points;
       document.getElementById('consult-plan-input').value = data.formLabel;
+      if (fromCarousel) document.getElementById('ins-product-detail').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
     }
 
@@ -1425,7 +1508,7 @@
         bMsg.className = 'msg msg-bot';
         if (text.includes('ย้าย') || text.includes('100') || text.includes('โปะหนี้')) {
           resolveOverspend();
-          bMsg.innerText = 'น้องนกช่วยย้ายเงิน 100 บาท ไปโปะหนี้ให้แล้วครับ! ตอนนี้เป้าหมายปลดหนี้ดึงกลับมาเหลือ 9 เดือนตามเดิมแล้วครับ';
+          bMsg.innerText = 'น้องนกดึงเงิน 100 บาทจากหมวดค่าอาหารมาชดเชยหมวดปาร์ตี้ให้แล้วครับ ยอดรวมกล่องรายวันยังเหลือ 4,600 บาท ตอนนี้เป้าหมายปลดหนี้ดึงกลับมาเหลือ 9 เดือนตามเดิมแล้วครับ';
         } else {
           bMsg.innerText = 'น้องนกรับทราบครับ ระบบกำลังเชื่อมโยงการแจ้งเตือนไปยังแอป Krungthai NEXT ให้อย่างต่อเนื่องครับ!';
         }
@@ -1438,6 +1521,7 @@
       renderPieChart(chartDataImage2);
       recalcDebtSurvey();
       renderNeeds();
+      renderInsCarousel();
       document.getElementById('ins-prod-points').innerHTML = insProductsData.lifeready.points;
     };
   </script>
