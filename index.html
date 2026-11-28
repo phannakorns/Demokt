@@ -145,7 +145,6 @@
     .ins-tab { flex: 1; padding: 8px 4px; border-radius: 11px; border: 1.5px solid #e2e8f0; background: #fff; font-size: 10.5px; font-weight: 800; color: #64748b; text-align: center; cursor: pointer; transition: 0.2s; }
     .ins-tab.active { border-color: #00008F; background: #eff6ff; color: #00008F; }
     .ins-detail-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-    .tax-highlight { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 1px solid #6ee7b7; border-radius: 14px; padding: 12px; margin-top: 8px; }
     .box-badge { font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; display: inline-block; margin-left: 5px; vertical-align: middle; }
 
     .toast{position:absolute;left:18px;right:18px;bottom:78px;background:#0f172a;color:#fff;padding:10px 12px;border-radius:12px;font-size:11px;z-index:90;display:none;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -260,10 +259,10 @@
             <div class="box-cash-icon" style="background:#e0f2fe; color:#0284c7;">🍚</div>
             <div class="box-cash-main">
               <div class="box-cash-name">กินอยู่ & รายวัน <span class="box-badge" style="background:#e0f2fe; color:#0284c7;">กดโอนใช้ได้</span></div>
-              <div class="box-cash-meta" id="pocket-daily-meta">ใช้ได้วันละ 366 บ. (จากงบ 9,000 บ.)</div>
+              <div class="box-cash-meta" id="pocket-daily-meta">ใช้ได้วันละ 344 บ. (จากงบ 9,000 บ.)</div>
               <div class="progress"><div id="pocket-daily-bar" style="width:40%; background:#0284c7;"></div></div>
             </div>
-            <div class="box-cash-amount" id="pocket-daily-val">6,600<br><span class="box-cash-target">เหลือใช้</span></div>
+            <div class="box-cash-amount" id="pocket-daily-val">6,200<br><span class="box-cash-target">เหลือใช้</span></div>
           </div>
 
           <div class="box-cash-card">
@@ -539,38 +538,6 @@
             <button class="btn-blue" style="margin-top:10px; background:#00008F;" onclick="openConsultModal()">สนใจแผนนี้ · ปรึกษาผู้เชี่ยวชาญ</button>
           </div>
         </div>
-
-        <div class="card">
-          <div class="card-head">
-            <span>🧮 คำนวณสิทธิ์ลดหย่อนภาษี</span>
-            <span style="font-size:10px; color:#16a34a;">ฐานเงินเดือน 40,000 บ.</span>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#475569; margin-bottom:4px;">
-            <span>เบี้ยประกันต่อปีที่เลือก:</span>
-            <b style="color:#0f172a; font-size:12px;" id="tax-premium-display">12,000 บาท/ปี</b>
-          </div>
-          <input type="range" id="tax-slider" min="6000" max="100000" step="2000" value="12000" style="width:100%; accent-color:#16a34a; cursor:pointer;" oninput="calculateTaxSaving()">
-          <div style="display:flex; justify-content:space-between; font-size:9px; color:#94a3b8; margin-top:2px;">
-            <span>6,000 บ.</span>
-            <span>50,000 บ.</span>
-            <span>สูงสุด 100,000 บ.</span>
-          </div>
-
-          <div class="tax-highlight">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size:10px; font-weight:700; color:#065f46;">ประหยัดภาษีได้เพิ่มขึ้น (ฐานภาษี 10%)</div>
-                <div style="font-size:9px; color:#047857; margin-top:2px;">สิทธิ์ลดหย่อนคงเหลือ: <span id="tax-remain-quota">88,000</span> บาท</div>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-size:20px; font-weight:900; color:#059669;" id="tax-saved-val">1,200 <span style="font-size:11px;">บาท</span></div>
-                <div style="font-size:8.5px; color:#047857;">เงินคืนภาษีต่อปี</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
 
       <!-- SCREEN 3: INVEST (WEALTHFOLIO) -->
@@ -1002,6 +969,7 @@
       document.getElementById('cat-over-flag').style.color = '#e11d48';
 
       document.getElementById('pocket-daily-val').innerHTML = '4,600<br><span class="box-cash-target">คงเหลือ</span>';
+      document.getElementById('pocket-daily-meta').innerText = 'ใช้ได้วันละ 255 บ. (จากงบ 9,000 บ.)';
       document.getElementById('daily-allowance-txt').innerHTML = '255 <span style="font-size:14px; color:#64748b; font-weight:600;">บาท</span>';
       document.getElementById('daily-remain-txt').innerText = 'คงเหลือ 4,600 บาท จากงบกินอยู่ 9,000 บาท';
 
@@ -1043,20 +1011,22 @@
       document.getElementById('pocket-debt-val').innerHTML = '18,000<br><span class="box-cash-target">บาท</span>';
       document.getElementById('pocket-debt-bar').style.width = '58%';
 
-      document.getElementById('pocket-daily-val').innerHTML = '6,200<br><span class="box-cash-target">คงเหลือ</span>';
-      document.getElementById('daily-allowance-txt').innerHTML = '344 <span style="font-size:14px; color:#64748b; font-weight:600;">บาท</span>';
-      document.getElementById('daily-remain-txt').innerText = 'คงเหลือ 6,200 บาท จากงบกินอยู่ 9,000 บาท';
+      // เงินที่โอนปาร์ตี้ออกไปแล้วไม่กลับมา และเงิน 100 ที่ย้ายไปโปะหนี้ต้องออกจากกล่องรายวัน: 4,600 - 100 = 4,500
+      document.getElementById('pocket-daily-val').innerHTML = '4,500<br><span class="box-cash-target">คงเหลือ</span>';
+      document.getElementById('pocket-daily-meta').innerText = 'ใช้ได้วันละ 250 บ. (จากงบ 9,000 บ.)';
+      document.getElementById('daily-allowance-txt').innerHTML = '250 <span style="font-size:14px; color:#64748b; font-weight:600;">บาท</span>';
+      document.getElementById('daily-remain-txt').innerText = 'คงเหลือ 4,500 บาท จากงบกินอยู่ 9,000 บาท (ย้าย 100 ไปโปะหนี้แล้ว)';
 
       document.getElementById('cat-title-party').innerText = 'สังสรรค์ / ปาร์ตี้ (คุมงบชดเชยแล้ว)';
       document.getElementById('cat-title-party').style.color = '#1e293b';
       document.getElementById('cat-val-party').innerText = '1,500 / 1,500 บ.';
       document.getElementById('cat-val-party').style.color = '#1e293b';
       document.getElementById('cat-bar-party').style.background = '#0284c7';
-      document.getElementById('cat-over-flag').innerText = 'ปรับยอดชดเชยแล้ว';
+      document.getElementById('cat-over-flag').innerText = 'ย้าย 100 ไปโปะหนี้แล้ว';
       document.getElementById('cat-over-flag').style.color = '#16a34a';
 
       renderPieChart(chartDataImage2);
-      showToast('ย้าย 100 บาทไปโปะหนี้แล้ว · เป้าหมายกลับมา 9 เดือนตามเดิม');
+      showToast('ย้าย 100 บาทจากกล่องรายวันไปโปะหนี้แล้ว · เป้าหมายกลับมา 9 เดือนตามเดิม');
     }
 
     function dismissAlert() {
@@ -1248,6 +1218,19 @@
       }
     }
 
+    function goToDebtChecklist() {
+      const drawer = document.getElementById('ai-drawer');
+      if (drawer.style.display === 'flex') toggleAI();
+      navTo('home');
+      setTimeout(() => {
+        const card = document.getElementById('debt-checklist-card');
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.style.transition = 'box-shadow 0.3s';
+        card.style.boxShadow = '0 0 0 3px #00A3E0';
+        setTimeout(() => { card.style.boxShadow = ''; }, 1800);
+      }, 100);
+    }
+
     function scrollToGoal() {
       document.getElementById('main-goal-card').scrollIntoView({ behavior: 'smooth' });
     }
@@ -1307,21 +1290,6 @@
       document.getElementById('ins-prod-points').innerHTML = data.points;
       document.getElementById('consult-plan-input').value = data.formLabel;
 
-      const slider = document.getElementById('tax-slider');
-      slider.value = data.premiumYear;
-      calculateTaxSaving();
-    }
-
-    function calculateTaxSaving() {
-      const premium = parseInt(document.getElementById('tax-slider').value) || 0;
-      const maxQuota = 100000;
-      const taxRate = 0.10;
-      const saved = Math.round(premium * taxRate);
-      const remain = Math.max(0, maxQuota - premium);
-
-      document.getElementById('tax-premium-display').innerText = premium.toLocaleString() + ' บาท/ปี';
-      document.getElementById('tax-saved-val').innerHTML = saved.toLocaleString() + ' <span style="font-size:11px;">บาท</span>';
-      document.getElementById('tax-remain-quota').innerText = remain.toLocaleString();
     }
 
     function openConsultModal() {
@@ -1427,7 +1395,7 @@
         const rate = document.getElementById('debt-pay-rate').innerText;
         const dsr = document.getElementById('dsr-label').innerText;
         chatReply('วิเคราะห์แผนการเงิน',
-          `📊 <b>วิเคราะห์แผนการเงินของพี่</b><br>• หนี้บัตรเครดิตคงค้าง 168,000 บาท<br>• ชำระ ${rate} บ./เดือน<br>• ${months}<br>• ${dsr}<br><button class="chat-link-btn" onclick="toggleAI(); navTo('overview')">ดูภาพรวมเงินเดือน</button>`);
+          `📊 <b>วิเคราะห์แผนการเงินของพี่</b><br>• หนี้บัตรเครดิตคงค้าง 168,000 บาท<br>• ชำระ ${rate} บ./เดือน<br>• ${months}<br>• ${dsr}<br><button class="chat-link-btn" onclick="goToDebtChecklist()">ดูภาพรวมเงินเดือน</button>`);
       } else if (kind === 'insurance') {
         chatReply('ประกัน / ผลิตภัณฑ์',
           '🛡️ น้องนกช่วยเช็กความคุ้มครองให้ได้ครับ เลือกความคุ้มครองที่ต้องการ แล้วน้องนกจะแนะนำแผนประกัน Krungthai-AXA ที่เหมาะกับเป้าหมายปลดหนี้ครับ<br><button class="chat-link-btn" onclick="toggleAI(); navTo(\'insurance\')">เลือกความคุ้มครอง</button>');
